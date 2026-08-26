@@ -2,11 +2,15 @@ Research worksheet — fill this BEFORE the lab counts as done
 ============================================================
 
 Your name:
-Team:
+Teammate 2:
+Teammate 3:
+Team / leader:
 Date:
 
-Answer from docker-compose.yml / Dockerfile in this repo and official
-docs / Docker Hub. Paste a one-line source URL under each answer.
+Three-person team. Answer from docker-compose.yml / Dockerfile, official
+docs / Docker Hub, and (optional) Grok or another LLM in a browser — not
+an in-IDE agent. Paste a one-line source URL under each answer (doc/Hub,
+not a chat transcript).
 
 
 1. Name the two Compose services. Which one is the API? How do you know

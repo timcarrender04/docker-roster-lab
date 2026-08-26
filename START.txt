@@ -15,9 +15,15 @@ Get the lab:
 - VS Code connected to the same Linux as Docker (bottom-left: WSL: Ubuntu
   or SSH: ...). The whale sidebar must not say Failed to connect.
 - You can run docker without sudo (docker run hello-world already worked).
-- Teams of 3–5. Name a leader. Everyone types on their own machine.
-- Research = read docker-compose.yml + Dockerfile + official docs/Hub.
-  You do not need an LLM. Fill RESEARCH.txt yourself.
+- Three-person teams. Name a leader. Everyone clones and runs Compose on
+  their own machine — no watching-only.
+- Suggested split (rotate if someone is stuck):
+    1. Docker — compose up, logs, whale sidebar
+    2. Research — docs/Hub + RESEARCH.txt (Grok/LLM in a browser is OK)
+    3. Validate — curl, browser roster, compose exec psql
+- You may use Grok or another LLM outside the IDE (browser, phone). Do
+  not rely on an in-IDE agent. Still cite a real doc/Hub URL in
+  RESEARCH.txt. Fill RESEARCH.txt as a team; each person still submits.
 
 
 1. Open the folder
@@ -86,5 +92,5 @@ Also submit RESEARCH.txt (your answers, not a blank copy).
 
 Leader
 ------
-Do not run the stack for the room. Track who has a healthy compose ps.
+Keep all three keyboards moving. Track who has a healthy compose ps.
 On report-back: pass count + one stuck spot.

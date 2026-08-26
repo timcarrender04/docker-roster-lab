@@ -1,8 +1,11 @@
 Pass spec — Signup roster (all containers)
 ==========================================
 
-The API and the database both run as Compose services. Never start the
-API with python or uvicorn on the host.
+Three-person team. The API and the database both run as Compose services.
+Never start the API with python or uvicorn on the host.
+
+Grok or another LLM outside the IDE (browser) is allowed. Official docs
+and Hub still count as sources on RESEARCH.txt.
 
 
 What "done" looks like
@@ -63,3 +66,4 @@ Pass check:
   [ ] browser table shows a row you added
   [ ] psql SELECT matches the UI
   [ ] data survives compose down / compose up
+  [ ] three names on the team; each person has compose ps green
