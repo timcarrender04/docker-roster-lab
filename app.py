@@ -1,3 +1,5 @@
+# API for the signup roster. Runs inside the `web` container only.
+# Do not run this file with python/uvicorn on the host — Compose starts it.
 import os
 from contextlib import contextmanager
 from pathlib import Path

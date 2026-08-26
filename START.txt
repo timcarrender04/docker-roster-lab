@@ -1,9 +1,8 @@
 Docker Signup Roster — live lab
 ================================
 
-Work inside THIS cloned folder. The app is already here. Docker is blank.
-You research and fill Dockerfile + docker-compose.yml so the roster and
-Postgres run as containers.
+Everything runs in Docker: the API (`web`) and Postgres (`db`).
+Do not run app.py or uvicorn on the host.
 
 Get the lab:
 
@@ -17,8 +16,8 @@ Get the lab:
   or SSH: ...). The whale sidebar must not say Failed to connect.
 - You can run docker without sudo (docker run hello-world already worked).
 - Teams of 3–5. Name a leader. Everyone types on their own machine.
-- Research = official docs and Docker Hub. You do not need an LLM. Do not
-  paste a teammate's docker-compose.yml. Fill RESEARCH.txt yourself.
+- Research = read docker-compose.yml + Dockerfile + official docs/Hub.
+  You do not need an LLM. Fill RESEARCH.txt yourself.
 
 
 1. Open the folder
@@ -30,9 +29,6 @@ Integrated terminal (Ctrl+` ). Confirm you are here:
   pwd
   ls
 
-You should see app.py, ui/, requirements.txt, init.sql, and empty-looking
-Dockerfile and docker-compose.yml (comments only until you write them).
-
 
 2. Free port 8080
 -----------------
@@ -42,42 +38,42 @@ Leftover nginx from the Module 02 gate will steal 8080.
   docker ps -aq | xargs -r docker rm -f
 
 
-3. Read the app (do not rewrite it)
------------------------------------
-Open app.py and ui/index.html. The form talks to:
+3. Read the stack (do not start Python)
+---------------------------------------
+Open docker-compose.yml and Dockerfile. Two services:
 
-  GET  /api/signups
-  POST /api/signups   (JSON: {"name":"...","email":"..."})
+  web  — builds this folder; serves the form + API on port 8080
+  db   — official postgres:16
 
-app.py reads DATABASE_URL from the environment. You wire that in Compose.
+app.py is copied INTO the web image. It is not a host command.
+
+  python3 app.py          # wrong
+  uvicorn app:app ...     # wrong
+  docker compose up -d --build   # right
 
 
-4. Research, then fill Docker
+4. Research, then bring it up
 -----------------------------
-Read SPEC.txt. Answer every question in RESEARCH.txt from the linked docs
-before you treat compose up as done.
+Read SPEC.txt. Answer every question in RESEARCH.txt from the compose
+file and the linked docs before you treat the lab as done.
 
-Fill in (do not replace the app):
-
-  Dockerfile
-  docker-compose.yml
-
-init.sql is already written — mount it the way the Postgres image docs
-describe for first-boot scripts.
-
-
-5. Bring it up and prove it
----------------------------
   docker compose up -d --build
   docker compose ps
 
+
+5. Prove both containers
+------------------------
 Browser: http://localhost:8080
 Add a name + email. The table should show the row.
 
-Also:
-
   curl -s http://localhost:8080 | grep -i signup
-  docker compose exec <your-db-service> psql -U <user> -d <db> -c "SELECT name, email FROM signups;"
+  curl -s -X POST http://localhost:8080/api/signups \
+    -H "Content-Type: application/json" \
+    -d '{"name":"Ada","email":"ada@example.com"}'
+  docker compose exec db psql -U roster -d roster -c "SELECT name, email FROM signups;"
+  docker compose logs web --tail=20
+
+Whale sidebar should show web and db running.
 
 
 6. Submit
@@ -90,5 +86,5 @@ Also submit RESEARCH.txt (your answers, not a blank copy).
 
 Leader
 ------
-Do not type Compose for the room. Track who has a healthy stack. On
-report-back: pass count + one doc that unblocked someone.
+Do not run the stack for the room. Track who has a healthy compose ps.
+On report-back: pass count + one stuck spot.

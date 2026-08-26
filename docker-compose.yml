@@ -1,17 +1,30 @@
-# Fill this file. Research:
-#   https://docs.docker.com/compose/compose-file/
-#   https://hub.docker.com/_/postgres
-#   https://docs.docker.com/compose/how-tos/networking/
-#
-# You need two services:
-#   - this app (build: .) published at host port 8080
-#   - official postgres, with a named volume, init.sql mounted for first boot
-#
-# From the app container, the database hostname is the Compose SERVICE NAME,
-# not localhost. DATABASE_URL is already what app.py reads.
-#
-# Postgres must be ready (accepting connections) before the app starts talking
-# to it — look up healthcheck and depends_on.
-#
-# Suggested URL shape (replace <service-name>):
-#   postgresql://roster:devpass@<service-name>:5432/roster
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgresql://roster:devpass@db:5432/roster
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: roster
+      POSTGRES_PASSWORD: devpass
+      POSTGRES_DB: roster
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roster -d roster"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

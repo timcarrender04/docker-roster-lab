@@ -1,15 +1,15 @@
-Signup roster — Docker research lab
-===================================
+Signup roster — two Docker containers
+=====================================
 
-Clone, open in VS Code, fill the blank Dockerfile and docker-compose.yml.
-The Python app and UI are already in this repo. There is no answer-key
-Compose file here — look up official Docker and Postgres Hub docs.
+The API and Postgres both run in Compose. Do not run app.py on the host.
 
   git clone https://github.com/timcarrender04/docker-roster-lab.git
   cd docker-roster-lab
+  docker compose up -d --build
 
-Then open START.txt and follow it. SPEC.txt is the pass bar. Fill
-RESEARCH.txt before compose up counts.
+Then open http://localhost:8080
 
-Requires Docker Engine (not Desktop-only muscle memory) and VS Code
-connected to the same Linux as the daemon (WSL or SSH).
+Follow START.txt. SPEC.txt is the pass bar. Fill RESEARCH.txt.
+
+Requires Docker Engine and VS Code connected to the same Linux as the
+daemon (WSL or SSH).

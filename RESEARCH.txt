@@ -1,56 +1,56 @@
-Research worksheet — fill this BEFORE compose up counts as done
-===============================================================
+Research worksheet — fill this BEFORE the lab counts as done
+============================================================
 
 Your name:
 Team:
 Date:
 
-Answer from official docs / Docker Hub. Paste a one-line source URL under
-each answer. Blank or copied-from-neighbor does not pass.
+Answer from docker-compose.yml / Dockerfile in this repo and official
+docs / Docker Hub. Paste a one-line source URL under each answer.
 
 
-1. What does the top-level services: key contain? Name two keys your web
-   (app) service will need.
-
-Answer:
-
-Source:
-
-
-2. Which Docker Hub environment variables create a Postgres user, password,
-   and database on first start?
+1. Name the two Compose services. Which one is the API? How do you know
+   it is not a python process on your laptop?
 
 Answer:
 
 Source:
 
 
-3. From inside the web/app container, what hostname do you use to reach
-   Postgres? Why is localhost the wrong host?
+2. Which Docker Hub environment variables create the Postgres user,
+   password, and database on first start? What values does THIS lab use?
 
 Answer:
 
 Source:
 
 
-4. What is a named volume vs a bind mount for this lab? Which one should
-   hold Postgres data so it survives compose down?
+3. From inside the web container, what hostname reaches Postgres? Why is
+   localhost the wrong host for DATABASE_URL?
 
 Answer:
 
 Source:
 
 
-5. How do you wait until Postgres accepts connections, not merely until
-   the container process exists?
+4. What is a named volume vs a bind mount here? Which one holds Postgres
+   data so it survives compose down?
 
 Answer:
 
 Source:
 
 
-6. What command builds images and starts the stack? How do you open a
-   psql shell in the database service?
+5. How does this stack wait until Postgres accepts connections, not merely
+   until the db container exists?
+
+Answer:
+
+Source:
+
+
+6. What command builds and starts BOTH containers? How do you open psql
+   in the database service without installing Postgres on the host?
 
 Answer:
 
