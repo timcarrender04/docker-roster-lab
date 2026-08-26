@@ -1,0 +1,94 @@
+Docker Signup Roster — live lab
+================================
+
+Work inside THIS cloned folder. The app is already here. Docker is blank.
+You research and fill Dockerfile + docker-compose.yml so the roster and
+Postgres run as containers.
+
+Get the lab:
+
+  git clone https://github.com/timcarrender04/docker-roster-lab.git
+  cd docker-roster-lab
+
+
+0. Before you type
+------------------
+- VS Code connected to the same Linux as Docker (bottom-left: WSL: Ubuntu
+  or SSH: ...). The whale sidebar must not say Failed to connect.
+- You can run docker without sudo (docker run hello-world already worked).
+- Teams of 3–5. Name a leader. Everyone types on their own machine.
+- Research = official docs and Docker Hub. You do not need an LLM. Do not
+  paste a teammate's docker-compose.yml. Fill RESEARCH.txt yourself.
+
+
+1. Open the folder
+------------------
+File → Open Folder → this directory (the one that contains START.txt).
+
+Integrated terminal (Ctrl+` ). Confirm you are here:
+
+  pwd
+  ls
+
+You should see app.py, ui/, requirements.txt, init.sql, and empty-looking
+Dockerfile and docker-compose.yml (comments only until you write them).
+
+
+2. Free port 8080
+-----------------
+Leftover nginx from the Module 02 gate will steal 8080.
+
+  docker ps
+  docker ps -aq | xargs -r docker rm -f
+
+
+3. Read the app (do not rewrite it)
+-----------------------------------
+Open app.py and ui/index.html. The form talks to:
+
+  GET  /api/signups
+  POST /api/signups   (JSON: {"name":"...","email":"..."})
+
+app.py reads DATABASE_URL from the environment. You wire that in Compose.
+
+
+4. Research, then fill Docker
+-----------------------------
+Read SPEC.txt. Answer every question in RESEARCH.txt from the linked docs
+before you treat compose up as done.
+
+Fill in (do not replace the app):
+
+  Dockerfile
+  docker-compose.yml
+
+init.sql is already written — mount it the way the Postgres image docs
+describe for first-boot scripts.
+
+
+5. Bring it up and prove it
+---------------------------
+  docker compose up -d --build
+  docker compose ps
+
+Browser: http://localhost:8080
+Add a name + email. The table should show the row.
+
+Also:
+
+  curl -s http://localhost:8080 | grep -i signup
+  docker compose exec <your-db-service> psql -U <user> -d <db> -c "SELECT name, email FROM signups;"
+
+
+6. Submit
+---------
+One screenshot: VS Code Docker sidebar showing both services running,
+terminal docker compose ps, and the browser roster with at least one row.
+
+Also submit RESEARCH.txt (your answers, not a blank copy).
+
+
+Leader
+------
+Do not type Compose for the room. Track who has a healthy stack. On
+report-back: pass count + one doc that unblocked someone.

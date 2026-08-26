@@ -1,0 +1,95 @@
+Pass spec — Signup roster (research; fill the blank Docker files)
+=================================================================
+
+The zip gives you a working app (app.py + ui/ + init.sql). Docker is blank.
+Look up Compose, Dockerfile, and the official Postgres image. Fill
+Dockerfile and docker-compose.yml yourself.
+
+
+What "done" looks like
+----------------------
+- Two Compose services: one you BUILD from this folder, one official
+  Postgres image.
+- Browser on the HOST reaches the app at http://localhost:8080
+- Postgres is reachable FROM THE APP CONTAINER using the Compose network.
+  The hostname is the service name you chose in compose — not localhost.
+- A named volume keeps database files. docker compose down then up still
+  has your rows. (docker compose down -v wipes data — know the difference.)
+- Postgres must be ready to accept connections before the app talks to it.
+  Research healthcheck and depends_on conditions. "Container started" is
+  not the same as "Postgres accepting connections."
+- Mount the provided init.sql so Postgres creates the signups table on
+  first boot (see Hub: docker-entrypoint-initdb.d).
+- Do not rewrite the UI or app.py to dodge Docker. Wire DATABASE_URL.
+
+
+API contract (already implemented in app.py / ui/)
+--------------------------------------------------
+GET  /api/signups
+  Response: JSON array of objects
+  [{"name":"Ada","email":"ada@example.com"}]
+
+POST /api/signups
+  Request: Content-Type: application/json
+  {"name":"Ada","email":"ada@example.com"}
+  Response: 201 + the created object. Empty name or email → 400.
+
+The app must listen on 0.0.0.0 inside the container (not 127.0.0.1) or
+host port mapping will fail. Put that in your Dockerfile CMD.
+
+
+Research here (official docs / Hub — not a finished compose file)
+-----------------------------------------------------------------
+Compose file (services, build, ports, environment, volumes, depends_on):
+  https://docs.docker.com/compose/compose-file/
+
+Compose CLI (up, ps, logs, exec, down vs down -v):
+  https://docs.docker.com/compose/
+
+Postgres official image (POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB,
+docker-entrypoint-initdb.d):
+  https://hub.docker.com/_/postgres
+
+Dockerfile (FROM, WORKDIR, COPY, EXPOSE, CMD):
+  https://docs.docker.com/reference/dockerfile/
+
+Compose networking (DNS name = service name):
+  https://docs.docker.com/compose/how-tos/networking/
+
+
+Suggested env (you still have to wire it)
+-----------------------------------------
+app.py expects:
+
+  DATABASE_URL=postgresql://roster:devpass@<service-name>:5432/roster
+
+Replace <service-name> with whatever you named the db service.
+
+Matching Postgres env (Hub names):
+
+  POSTGRES_USER=roster
+  POSTGRES_PASSWORD=devpass
+  POSTGRES_DB=roster
+
+Host port 5432 mapped is optional (useful for tools). The app must use
+the internal port 5432 on the Compose network.
+
+
+Validate (after RESEARCH.txt is filled)
+---------------------------------------
+  docker compose up -d --build
+  docker compose ps
+  curl -s http://localhost:8080 | grep -i signup
+  curl -s -X POST http://localhost:8080/api/signups \
+    -H "Content-Type: application/json" \
+    -d '{"name":"Ada","email":"ada@example.com"}'
+  curl -s http://localhost:8080/api/signups
+  docker compose logs
+  docker compose exec <db-service> psql -U roster -d roster -c "SELECT name, email FROM signups;"
+
+Pass check:
+  [ ] both services Up; db healthy if you used a healthcheck
+  [ ] whale sidebar shows both
+  [ ] browser table shows a row you added
+  [ ] psql SELECT matches the UI
+  [ ] data survives compose down / compose up (volume still there)
