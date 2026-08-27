@@ -1,10 +1,10 @@
 :root {
-  --bg: #f4f1ea;
+  --bg: #30240a;
   --ink: #1b2430;
   --muted: #5c6570;
   --card: #ffffff;
   --line: #d9d3c7;
-  --accent: #c45c26;
+  --accent: #83604d;
   --accent-ink: #ffffff;
 }
 
@@ -41,7 +41,7 @@ main { padding-bottom: 3rem; display: grid; gap: 1.25rem; }
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  padding: 1.25rem;
+  padding: 1.35rem;
 }
 
 label {
@@ -64,7 +64,7 @@ button {
   font: inherit;
   font-weight: 600;
   padding: 0.55rem 1rem;
-  border: 0;
+  border: 5;
   background: var(--accent);
   color: var(--accent-ink);
   cursor: pointer;
